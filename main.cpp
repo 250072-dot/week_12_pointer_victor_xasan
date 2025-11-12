@@ -32,7 +32,19 @@ int evenCount( int size) {
 
 
 
+//problem 5
+ void swap(int *arr1, int* arr2, int size) {
+    for (int i=0; i<size; i++) {
+         *arr1 = (*arr1) + (*arr2);
+        *arr2 =(*arr1)-(*arr2);
+        *arr1 =(*arr1)-(*arr2);
+        arr2++;
+        arr1++;
 
+    }
+
+
+}
 
 
 
@@ -54,8 +66,24 @@ int main(){
 
 //--------------------------------------------------
     //problem 2
+    //
+    // int a;
+    // cout <<"Enter the size: ";
+    // cout <<evenCount(a);
 
-    int a;
-    cout <<"Enter the size: ";
-    cout <<evenCount(a);
+
+
+    // problem 5
+    int size = 5;
+    int arr1[size], arr2[size];
+    arr1[size] = {1 2 3 4 5};
+    arr2[5]={6,7,8,9,3};
+    swap(arr1, arr2, size);
+    for (int i=0; i<size; i++) {
+        cout<<arr1[i]<<" ";
+    }
+    cout<<endl;
+    for (int i=0; i<size; i++) {
+        cout<<arr2[i]<<" ";
+    }
 return 0;}
