@@ -1,4 +1,6 @@
 #include <iostream>
+#include <string>
+#include <cctype>
 using namespace std;
 //-------------------------------------------------------------
 void function(int * ptr){
@@ -104,12 +106,50 @@ void power(double * n, const int *p) {
    cout <<sum<<endl;
 
 }
+//problem 8
 
+vector<int> addOne(vector<int>& v) {
+    int carry = 1;
 
+    for (int i = 0; i < v.size(); ++i) {
+        int sum = v[i] + carry;
+        v[i] = sum % 10;
+        carry = sum / 10;
+    }
 
+    if (carry) {
+        v.push_back(carry);
+    }
 
+    return v;
+}
 
+//-------------------------------------------------------------
 
+//problem 9
+string normalize(const string& input) {
+    if (input.empty()) return "";
+
+    string result = input;
+    result[0] = toupper(result[0]);
+
+    for (size_t i = 1; i < result.size(); ++i) {
+        result[i] = tolower(result[i]);
+    }
+
+    return result;
+}
+
+//----------------------------------------------------------------
+
+//problem 10
+int singleNumber(vector<int>& vec) {
+    int result = 0;
+    for (const int& num : vec) {
+        result ^= num;
+    }
+    return result;
+}
 
 //--------------------------------------------------------------
 //--------------------------------------------------------------
@@ -199,7 +239,49 @@ int main(){
 
     //problem 8
 
+ // vector<int> digits;
+ //    int d;
+
+
+ //    while (cin >> d) {
+ //        digits.push_back(d);
+ //        if (cin.peek() == '\n') break;
+ //    }
+
+ //    vector<int> result = addOne(digits);
+
+ //    for (int digit : result) {
+ //        cout << digit << " ";
+ //    }
+ //    cout << endl;
+
+
+//-----------------------------------------------------------------
+
+//problem 9
+    
+ // string str;
+ //    cin >> str;
+
+ //    string normalized = normalize(str);
+ //    cout << normalized << endl;
+
+//---------------------------------------------------------------------
+
+    //problem 10
+// vector<int> v;
+//     int t;
+
+//     while (cin >> t) {
+//         v.push_back(t);
+//         if (cin.peek() == '\n') break;
+//     }
+
+//     cout << singleNumber(v) << endl;
+    
 
 
 
-}
+
+    
+return 0;}
