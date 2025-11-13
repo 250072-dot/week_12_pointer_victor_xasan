@@ -76,19 +76,39 @@ void sumArrays(const double * arr1, const double * arr2, double *sum, int size) 
 //problem 6
 
 bool is_in(const int* arr1, const int* arr2, int size1, int size2) {
+    int count=0;
     const int *p1=arr1;
     const int *p2=arr2;
     for (int i=0; i<size1; i++) {
         for (int j=0; j<size2; j++) {
             if (*(p1+i)==*(p2+j)) {
-                continue;
+                count++;
             }
-            else {return false;}
-        }
 
+        }
+       if (count==0) return false;
+       count=0;
     }
-    return true;
+return true;
 }
+
+//---------------------------------------------
+//problem 7
+
+void power(double * n, const int *p) {
+    double sum = 1;
+      for (int i=0; i<*p; i++) {
+          sum = sum * (*n);
+
+      }
+   cout <<sum<<endl;
+
+}
+
+
+
+
+
 
 
 //--------------------------------------------------------------
@@ -157,7 +177,29 @@ int main(){
 
     //problem 6
 
-    int arr1[5] = {1 ,2 ,3, 4 ,5};
-    int arr2[7]={1,2,3,4,5,6,7};
-    cout << is_in(arr1,arr2,5,7) << endl;
-return 0;}
+    // int arr1[5] = {2 ,3, 4 ,23};
+    // int arr2[7]={1,3,2,4,5,9};
+    // cout << is_in(arr1,arr2,4,6) << endl;
+
+
+
+    //-----------------------------------------------------
+
+// problem 7
+
+//     double a=5;
+//     int b=5;
+// double *W = &a;
+//     int *P = &b;
+//     power(W,P);
+
+
+
+    //----------------------------------------------------------
+
+    //problem 8
+
+
+
+
+}
